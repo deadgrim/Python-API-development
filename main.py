@@ -4,3 +4,6 @@
 
 # Open the virtual environment in the terminal as well
 # venv\Scripts\activate.bat
+
+# pip install fastapi[all] (installing fastapi)
+from fastapi import FastAPI
