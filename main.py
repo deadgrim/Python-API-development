@@ -7,6 +7,7 @@
 
 # pip install fastapi[all] (installing fastapi)
 from fastapi import FastAPI
+from fastapi.params import Body
 
 app = FastAPI() # instance of FastApi
 # path operation
@@ -32,3 +33,14 @@ def luffy():
     return {"quote":"As long as I live there are infinte chances!"}
 # fastapi fetches the first match
 # the order does matters
+
+# Postman
+# A tool that allows us to construct our own http request
+
+# Request post method
+@app.post("/createposts")
+def create_post(payload: dict = Body(...)): # extracting data from the body
+    # Extracts all of the fields from the body,convert it into a python dict
+    # and store it inside the variable namd payload
+    print(payload)
+    return {"new_post":f"title {payload['title']} content {payload['content']}"}
