@@ -10,11 +10,25 @@ from fastapi import FastAPI
 
 app = FastAPI() # instance of FastApi
 # path operation
-@app.get("/monkey") # decorator (turns the below function into an actual path operation)
+# Request Get method url : "/"
+@app.get("/") # decorator (turns the below function into an actual path operation)
 def root():
-    return {"message": "I'm Monkey D. Luffy I'm gonna be King of the Pirates"}
+    return {"message": "Welcome !!!"}
+# get is the http request method
+# / is the path
 
 # to get our API
 # in the terminal give this command
 # uvicorn <file name>:<instance name>
 # uvicorn <file name>:<instance name> --reload (for a development environment)
+
+@app.get("/posts")
+def get_post():
+    # logic for retrieving post data
+    return {"data":"This is your post details"}
+
+@app.get("/onePiece")
+def luffy():
+    return {"quote":"As long as I live there are infinte chances!"}
+# fastapi fetches the first match
+# the order does matters
